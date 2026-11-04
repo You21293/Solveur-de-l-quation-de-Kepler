@@ -2,11 +2,9 @@
 
 # Solveur de Kepler
 
-### Mécanique orbitale · Python · Visualisation interactive
+### Mécanique orbitale · Python · Orbites elliptiques
 
-Calcule l’anomalie excentrique d’une orbite elliptique et observe la position du satellite.
-
-[**Ouvrir le visualiseur interactif ↗**](https://you21293.github.io/Solveur-de-l-quation-de-Kepler/)
+Calcule l’anomalie excentrique à partir de l’anomalie moyenne et de l’excentricité.
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Sans dépendance](https://img.shields.io/badge/dépendances-aucune-2E8B57)
@@ -18,23 +16,11 @@ Calcule l’anomalie excentrique d’une orbite elliptique et observe la positio
 
 ## Le projet
 
-Le solveur détermine l’anomalie excentrique $E$ à partir de l’anomalie moyenne $M$ et de l’excentricité $e$. Le visualiseur web met à jour le résultat et la position sur l’ellipse pendant que tu ajustes les paramètres.
-
-## Résultats
-
-- Anomalie excentrique $E$ en degrés et en radians.
-- Position du satellite sur l’ellipse.
-- Résidu numérique pour suivre la précision de la solution.
+Le solveur détermine l’anomalie excentrique $E$ à partir de l’anomalie moyenne $M$ et de l’excentricité $e$, par la méthode de Newton. Les angles sont affichés en radians et en degrés.
 
 ## Utilisation
 
-### Visualiseur web
-
-Ouvre [le visualiseur interactif](https://you21293.github.io/Solveur-de-l-quation-de-Kepler/) dans un navigateur récent. Aucune installation n’est requise.
-
-### Programme Python
-
-Python 3.10 ou plus récent est nécessaire :
+Python 3.10 ou plus récent est nécessaire. Lance le programme depuis le dossier du projet :
 
 \`\`\`bash
 python kepler.py
@@ -48,18 +34,15 @@ $$
 M = E - e\sin(E)
 $$
 
-Le programme résout cette équation elliptique par la méthode de Newton. Les calculs sont réalisés en radians ; le programme accepte et affiche aussi les angles en degrés.
+Les calculs sont réalisés en radians. Le programme normalise la solution dans l’intervalle $[0, 2\pi)$.
 
 ## Hypothèses et limites
 
-Le solveur couvre les orbites elliptiques uniquement. Les orbites paraboliques et hyperboliques demandent des formulations différentes. La solution est normalisée dans l’intervalle $[0, 2\pi)$.
+Le solveur couvre les orbites elliptiques uniquement. Les orbites paraboliques et hyperboliques demandent des formulations différentes. La méthode de Newton s’arrête lorsque la correction devient inférieure à la tolérance définie dans le programme.
 
 ## Fichiers
 
-| Fichier | Rôle |
-|---|---|
-| [\`index.html\`](index.html) | Visualiseur orbital interactif |
-| [\`kepler.py\`](kepler.py) | Solveur numérique et interface en ligne de commande |
+[\`kepler.py\`](kepler.py) contient le solveur numérique et l’interface en ligne de commande.
 
 ---
 
