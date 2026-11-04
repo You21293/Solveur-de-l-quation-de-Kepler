@@ -1,70 +1,70 @@
 <div align="center">
 
-# Solveur de l’équation de Kepler
+# Solveur de Kepler
 
-**Calculer l’anomalie excentrique à partir de l’anomalie moyenne et de l’excentricité.**
+### Mécanique orbitale · Python · Visualisation interactive
 
-Un petit outil Python pour explorer les orbites elliptiques.
+Calcule l’anomalie excentrique d’une orbite elliptique et observe la position du satellite.
+
+[**Ouvrir le visualiseur interactif ↗**](https://you21293.github.io/Solveur-de-l-quation-de-Kepler/)
+
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Sans dépendance](https://img.shields.io/badge/dépendances-aucune-2E8B57)
+![Orbites elliptiques](https://img.shields.io/badge/orbites-elliptiques-5865F2)
 
 </div>
 
 ---
 
-## Aperçu
+## Le projet
 
-Le programme résout numériquement l’équation de Kepler. Il demande l’anomalie moyenne $M$ en degrés et l’excentricité $e$, puis affiche l’anomalie excentrique $E$ en radians et en degrés.
+Le solveur détermine l’anomalie excentrique $E$ à partir de l’anomalie moyenne $M$ et de l’excentricité $e$. Le visualiseur web met à jour le résultat et la position sur l’ellipse pendant que tu ajustes les paramètres.
 
-## Équation résolue
+## Résultats
 
-$$
-M = E - e \sin(E)
-$$
+- Anomalie excentrique $E$ en degrés et en radians.
+- Position du satellite sur l’ellipse.
+- Résidu numérique pour suivre la précision de la solution.
 
-La méthode de Newton améliore successivement une estimation de $E$ jusqu’à ce que le résidu soit suffisamment petit. Les angles sont manipulés en radians dans le calcul ; l’entrée et l’affichage utilisent des degrés pour faciliter l’utilisation.
+## Utilisation
 
-## Prérequis
+### Visualiseur web
 
-- Python 3.10 ou version ultérieure.
-- Aucune bibliothèque externe.
+Ouvre [le visualiseur interactif](https://you21293.github.io/Solveur-de-l-quation-de-Kepler/) dans un navigateur récent. Aucune installation n’est requise.
 
-## Lancer le programme
+### Programme Python
 
-Depuis le dossier du projet :
+Python 3.10 ou plus récent est nécessaire :
 
 \`\`\`bash
 python kepler.py
 \`\`\`
 
-Sous Windows :
+Saisis l’anomalie moyenne en degrés et une excentricité comprise entre $0$ inclus et $1$ exclu.
 
-\`\`\`powershell
-py kepler.py
-\`\`\`
+## Équation
 
-L’excentricité doit respecter $0 \leq e < 1$, ce qui correspond aux orbites elliptiques.
+$$
+M = E - e\sin(E)
+$$
 
-### Exemple
+Le programme résout cette équation elliptique par la méthode de Newton. Les calculs sont réalisés en radians ; le programme accepte et affiche aussi les angles en degrés.
 
-Pour une orbite circulaire ($e=0$), l’anomalie excentrique est égale à l’anomalie moyenne :
+## Hypothèses et limites
 
-\`\`\`text
-=== Solveur de l'équation de Kepler ===
-Anomalie moyenne M (degrés) : 30
-Excentricité e (0 ≤ e < 1) : 0
+Le solveur couvre les orbites elliptiques uniquement. Les orbites paraboliques et hyperboliques demandent des formulations différentes. La solution est normalisée dans l’intervalle $[0, 2\pi)$.
 
---- Résultat ---
-Anomalie excentrique E : 0.5235987756 rad
-Anomalie excentrique E : 30.00000000°
-\`\`\`
+## Fichiers
 
-## Structure
+| Fichier | Rôle |
+|---|---|
+| [\`index.html\`](index.html) | Visualiseur orbital interactif |
+| [\`kepler.py\`](kepler.py) | Solveur numérique et interface en ligne de commande |
 
-- \`kepler.py\` : solveur numérique et interface en ligne de commande.
+---
 
-## Limites
+<div align="center">
 
-Ce solveur couvre le cas elliptique. Les orbites paraboliques et hyperboliques nécessitent des équations adaptées. La précision dépend de la tolérance et du nombre maximal d’itérations configurés dans le script.
+Projet personnel d’apprentissage en mécanique orbitale et programmation.
 
-## Auteur
-
-Projet personnel d’apprentissage en mécanique orbitale et en programmation Python.
+</div>
