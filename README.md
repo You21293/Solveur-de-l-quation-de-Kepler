@@ -4,7 +4,7 @@
 
 ### Mécanique orbitale · Python · Orbites elliptiques
 
-Calcule l’anomalie excentrique à partir de l’anomalie moyenne et de l’excentricité.
+Calcule l'anomalie excentrique à partir de l'anomalie moyenne et de l'excentricité.
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Sans dépendance](https://img.shields.io/badge/dépendances-aucune-2E8B57)
@@ -14,40 +14,37 @@ Calcule l’anomalie excentrique à partir de l’anomalie moyenne et de l’exc
 
 ---
 
-## Le projet
+## Fonctionnement
 
-Le solveur détermine l’anomalie excentrique $E$ à partir de l’anomalie moyenne $M$ et de l’excentricité $e$, par la méthode de Newton. Les angles sont affichés en radians et en degrés.
+Le solveur détermine l'anomalie excentrique $E$ à partir de l'anomalie moyenne $M$ et de l'excentricité $e$, par la méthode de Newton. Les angles sont affichés en radians et en degrés. Le calcul s'arrête lorsque la correction est inférieure à la tolérance définie dans le programme.
 
 ## Utilisation
 
-Python 3.10 ou plus récent est nécessaire. Lance le programme depuis le dossier du projet :
+Python 3.10 ou plus récent est nécessaire. Depuis le dossier du projet :
 
-\`\`\`bash
+```bash
 python kepler.py
-\`\`\`
+```
 
-Saisis l’anomalie moyenne en degrés et une excentricité comprise entre $0$ inclus et $1$ exclu.
+Saisis l'anomalie moyenne en degrés et une excentricité comprise entre $0$ inclus et $1$ exclu.
 
-## Équation
+## Équation et domaine
 
-$$
-M = E - e\sin(E)
-$$
+```
+M = E - e sin(E)
+```
 
-Les calculs sont réalisés en radians. Le programme normalise la solution dans l’intervalle $[0, 2\pi)$.
+Les calculs sont réalisés en radians. La solution affichée est normalisée dans l'intervalle $[0, 2π)$.
 
-## Hypothèses et limites
-
-Le solveur couvre les orbites elliptiques uniquement. Les orbites paraboliques et hyperboliques demandent des formulations différentes. La méthode de Newton s’arrête lorsque la correction devient inférieure à la tolérance définie dans le programme.
+Le solveur couvre les orbites elliptiques uniquement; les orbites paraboliques et hyperboliques demandent d'autres formulations.
 
 ## Fichiers
 
-[\`kepler.py\`](kepler.py) contient le solveur numérique et l’interface en ligne de commande.
+- [`kepler.py`](kepler.py) : solveur numérique et interface en ligne de commande.
+- L'image PNG du dépôt : exemple de données ou de résultat.
 
----
+## Checklist
 
-<div align="center">
-
-Projet personnel d’apprentissage en mécanique orbitale et programmation.
-
-</div>
+- [x] Valider l'excentricité, les nombres finis et la tolérance numérique.
+- [x] Signaler l'échec si le solveur n'a pas convergé.
+- [ ] Ajouter des tests automatisés pour les excentricités proches de 1.
